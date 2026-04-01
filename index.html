@@ -1,0 +1,2450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kariuki Together Comfort Homes & Cars</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --grey: #2d2d2d;
+      --grey-light: #5a5a5a;
+      --grey-pale: #f4f3f0;
+      --green: #2e7d32;
+      --green-light: #4caf50;
+      --green-pale: #e8f5e9;
+      --orange: #e65100;
+      --orange-light: #ff6d00;
+      --orange-pale: #fff3e0;
+      --red: #b71c1c;
+      --red-light: #e53935;
+      --red-pale: #ffebee;
+      --black: #111111;
+      --white: #ffffff;
+      --gold: #c8933e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(17, 17, 17, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(46, 125, 50, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--green), var(--orange));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 18px;
+      color: white;
+    }
+
+    .logo-text {
+      line-height: 1.1;
+    }
+
+    .logo-text .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .logo-text .sub {
+      font-size: 10px;
+      color: var(--green-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--green-light);
+    }
+
+    .nav-cta {
+      background: var(--green);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--green-light);
+      color: white;
+    }
+
+    /* PAGES */
+    .page {
+      display: none;
+      padding-top: 70px;
+      min-height: 100vh;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=1800&q=80') center/cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(17, 17, 17, 0.92) 40%, rgba(46, 125, 50, 0.25) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 4rem 5rem;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      color: white;
+    }
+
+    .hero h1 span {
+      color: var(--green-light);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--green);
+      display: flex;
+      justify-content: space-around;
+      padding: 1.5rem 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .stat {
+      text-align: center;
+      color: white;
+    }
+
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      opacity: 0.85;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* SECTION STYLES */
+    .section {
+      padding: 5rem 5%;
+    }
+
+    .section-dark {
+      background: #161616;
+    }
+
+    .section-grey {
+      background: #1c1c1c;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--green-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 900;
+      color: white;
+      line-height: 1.1;
+    }
+
+    .section-title span {
+      color: var(--orange);
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 1rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* GRID */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    /* PROPERTY CARD */
+    .prop-card {
+      background: #1e1e1e;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+
+    .prop-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(46, 125, 50, 0.5);
+    }
+
+    .prop-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prop-body {
+      padding: 1.25rem;
+    }
+
+    .prop-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-sale {
+      background: var(--green);
+      color: white;
+    }
+
+    .tag-hot {
+      background: var(--red);
+      color: white;
+    }
+
+    .tag-swap {
+      background: var(--orange);
+      color: white;
+    }
+
+    .prop-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .prop-loc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .prop-loc::before {
+      content: "📍";
+      font-size: 12px;
+    }
+
+    .prop-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--green-light);
+    }
+
+    .prop-price span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.4);
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .prop-meta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .prop-meta-item {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .prop-meta-item strong {
+      color: rgba(255, 255, 255, 0.8);
+      display: block;
+      font-size: 13px;
+    }
+
+    /* CAR CARD */
+    .car-card {
+      background: #1e1e1e;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+
+    .car-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(230, 81, 0, 0.5);
+    }
+
+    .car-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      position: relative;
+    }
+
+    .car-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--black);
+      color: var(--orange);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 2px;
+      border: 1px solid var(--orange);
+    }
+
+    .car-img-wrap {
+      position: relative;
+    }
+
+    .car-body {
+      padding: 1.1rem;
+    }
+
+    .car-year {
+      font-size: 11px;
+      color: var(--orange);
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .car-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 3px;
+    }
+
+    .car-spec {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      margin-bottom: 0.8rem;
+    }
+
+    .car-price {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .car-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 0.9rem;
+    }
+
+    .btn-sm {
+      flex: 1;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: block;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-green:hover {
+      background: var(--green-light);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--orange);
+      border: 1px solid var(--orange);
+    }
+
+    .btn-outline:hover {
+      background: var(--orange);
+      color: white;
+    }
+
+    /* SWAP SECTION */
+    .swap-section {
+      background: linear-gradient(135deg, #0d1f0e 0%, #1a1200 50%, #1a0000 100%);
+      border-top: 2px solid var(--green);
+      border-bottom: 2px solid var(--orange);
+      padding: 5rem 5%;
+    }
+
+    .swap-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2rem;
+      align-items: center;
+      max-width: 900px;
+      margin: 3rem auto 0;
+    }
+
+    .swap-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .swap-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .swap-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 0.5rem;
+    }
+
+    .swap-card p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.6;
+    }
+
+    .swap-arrow {
+      font-size: 2.5rem;
+      color: var(--gold);
+      font-weight: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swap-steps {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .swap-step {
+      text-align: center;
+      flex: 1;
+      min-width: 150px;
+      max-width: 200px;
+    }
+
+    .step-num {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem;
+    }
+
+    .swap-step h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 5px;
+    }
+
+    .swap-step p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* AMENITIES */
+    .amenity-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 2.5rem;
+      justify-content: center;
+    }
+
+    .pill {
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.2s;
+      cursor: default;
+    }
+
+    .pill:hover {
+      border-color: var(--green);
+      color: var(--green-light);
+    }
+
+    /* SEARCH BAR */
+    .search-bar {
+      background: #1a1a1a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .search-field {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .search-field label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.4);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .search-field select,
+    .search-field input {
+      width: 100%;
+      background: #252525;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Barlow', sans-serif;
+    }
+
+    .search-field select:focus,
+    .search-field input:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    /* TESTIMONIALS */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .testi-card {
+      background: #1e1e1e;
+      border-radius: 10px;
+      padding: 1.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      position: relative;
+    }
+
+    .testi-quote {
+      font-size: 3rem;
+      color: var(--green);
+      line-height: 0;
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      opacity: 0.3;
+    }
+
+    .testi-text {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testi-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .testi-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: white;
+    }
+
+    .testi-role {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 13px;
+      margin-bottom: 0.8rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0a0a0a;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 4rem 5% 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.4);
+      line-height: 1.8;
+      margin-top: 1rem;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.3);
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      margin-bottom: 0.6rem;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--green-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: gap;
+    }
+
+    .footer-bottom p {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.25);
+    }
+
+    .contact-strip {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* PAGE HERO (inner pages) */
+    .page-hero {
+      background: linear-gradient(135deg, #0d1a0d, #1a1a1a);
+      padding: 5rem 5% 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      margin-top: 0;
+    }
+
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: white;
+    }
+
+    .page-hero p {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 0.5rem;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.3);
+      margin-bottom: 1rem;
+    }
+
+    .breadcrumb span {
+      color: var(--green-light);
+    }
+
+    /* ADMIN PAGE */
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: calc(100vh - 70px);
+    }
+
+    .admin-sidebar {
+      background: #111;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 2rem 1rem;
+    }
+
+    .admin-sidebar h3 {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      padding-left: 12px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 14px;
+      text-decoration: none;
+      margin-bottom: 2px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active {
+      background: rgba(46, 125, 50, 0.15);
+      color: var(--green-light);
+    }
+
+    .admin-main {
+      padding: 2.5rem;
+      background: #161616;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .admin-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background: #1e1e1e;
+      border-radius: 8px;
+      padding: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.35);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .kpi-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .kpi-change {
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .up {
+      color: var(--green-light);
+    }
+
+    .down {
+      color: var(--red-light);
+    }
+
+    .admin-table-wrap {
+      background: #1e1e1e;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+
+    .admin-table-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .admin-table-head h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.3);
+      padding: 0.9rem 1.5rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    td {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 0.9rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .status-pending {
+      background: rgba(230, 81, 0, 0.15);
+      color: var(--orange-light);
+      border: 1px solid rgba(230, 81, 0, 0.3);
+    }
+
+    .status-approved {
+      background: rgba(46, 125, 50, 0.15);
+      color: var(--green-light);
+      border: 1px solid rgba(46, 125, 50, 0.3);
+    }
+
+    .status-rejected {
+      background: rgba(183, 28, 28, 0.15);
+      color: var(--red-light);
+      border: 1px solid rgba(183, 28, 28, 0.3);
+    }
+
+    .status-swap {
+      background: rgba(200, 147, 62, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(200, 147, 62, 0.3);
+    }
+
+    .action-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.6);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: 'Barlow', sans-serif;
+      transition: all 0.2s;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .action-btn.approve:hover {
+      border-color: var(--green);
+      color: var(--green-light);
+    }
+
+    .action-btn.reject:hover {
+      border-color: var(--red);
+      color: var(--red-light);
+    }
+
+    .flow-diagram {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 2rem 0;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .flow-node {
+      background: #252525;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      text-align: center;
+      min-width: 130px;
+      flex-shrink: 0;
+    }
+
+    .flow-node .fn-icon {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .flow-node .fn-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .flow-node .fn-sub {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.35);
+      margin-top: 3px;
+    }
+
+    .flow-arrow {
+      font-size: 1.2rem;
+      color: var(--green);
+      padding: 0 8px;
+      flex-shrink: 0;
+    }
+
+    .flow-node.accent {
+      border-color: var(--green);
+      background: rgba(46, 125, 50, 0.1);
+    }
+
+    .flow-node.warn {
+      border-color: var(--orange);
+      background: rgba(230, 81, 0, 0.1);
+    }
+
+    /* POST CAR FORM */
+    .form-section {
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.4);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: #252525;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Barlow', sans-serif;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* NOTIFICATION */
+    .notif {
+      position: fixed;
+      top: 80px;
+      right: 2rem;
+      z-index: 2000;
+      background: var(--green);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .notif.show {
+      opacity: 1;
+    }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 1.2rem;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content {
+        padding: 2rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-sidebar {
+        display: none;
+      }
+
+      .swap-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: rgba(17, 17, 17, 0.98);
+        padding: 1.5rem 2rem;
+        gap: 1rem;
+        border-top: 1px solid rgba(46, 125, 50, 0.3);
+        z-index: 999;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+
+    /* Car gradient fallbacks */
+    .car-img-placeholder {
+      width: 100%;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 2.5rem;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.6);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: 'Barlow', sans-serif;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active {
+      background: var(--orange);
+      color: white;
+      border-color: var(--orange);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="notif" id="notif">Action completed successfully!</div>
+
+  <nav>
+    <a class="logo" href="#" onclick="showPage('home')">
+      <div class="logo-icon">K</div>
+      <div class="logo-text">
+        <div class="brand">Kariuki Together</div>
+        <div class="sub">Comfort Homes & Cars</div>
+      </div>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+      <a href="#" onclick="showPage('properties')" id="nav-properties">Properties</a>
+      <a href="#" onclick="showPage('cars')" id="nav-cars">Cars</a>
+      <a href="#" onclick="showPage('swap')" id="nav-swap">Swap Deal</a>
+      <a href="#" onclick="showPage('admin')" id="nav-admin">Admin</a>
+      <a href="#" class="nav-cta" onclick="showPage('postcars')">Post a Car</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">☰</button>
+  </nav>
+
+  <!-- ===== HOME PAGE ===== -->
+  <div class="page active" id="page-home">
+
+    <div class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="hero-badge">🇰🇪 Kenya's Trusted Property & Auto Exchange</div>
+        <h1>Find Your <span>Home.</span><br>Drive Your <span>Dream.</span></h1>
+        <p>Kariuki Together Comfort Homes & Cars — Nairobi's premier platform for prime land listings, quality vehicles,
+          and Kenya's most exciting car-for-land swap deals.</p>
+        <div class="hero-btns">
+          <a class="btn-primary" href="#" onclick="showPage('properties')">Browse Properties</a>
+          <a class="btn-secondary" href="#" onclick="showPage('cars')">View Cars</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-num">340+</div>
+        <div class="stat-label">Properties Listed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">180+</div>
+        <div class="stat-label">Cars Available</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">52</div>
+        <div class="stat-label">Swap Deals Closed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">12yr</div>
+        <div class="stat-label">In The Market</div>
+      </div>
+    </div>
+
+    <!-- Featured Properties -->
+    <div class="section section-dark">
+      <div class="section-header">
+        <div class="section-tag">Real Estate</div>
+        <h2 class="section-title">Featured <span>Properties</span></h2>
+        <p class="section-sub">Prime land and plots across Nairobi, Kiambu, and the Greater Rift Valley region.</p>
+      </div>
+      <div class="grid-3">
+        <div class="prop-card" onclick="showPage('properties')">
+          <img class="prop-img" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=500&q=80"
+            alt="Karen Plot">
+          <div class="prop-body">
+            <div class="prop-tag tag-sale">For Sale</div>
+            <div class="prop-title">Karen Residential Plot</div>
+            <div class="prop-loc">Karen, Nairobi</div>
+            <div class="prop-price">KSh 28.5M <span>/ plot</span></div>
+            <div class="prop-meta">
+              <div class="prop-meta-item"><strong>0.5 Acres</strong>Size</div>
+              <div class="prop-meta-item"><strong>Freehold</strong>Tenure</div>
+              <div class="prop-meta-item"><strong>Ready</strong>Status</div>
+            </div>
+          </div>
+        </div>
+        <div class="prop-card" onclick="showPage('properties')">
+          <img class="prop-img" src="https://images.unsplash.com/photo-1523217582562-09d05ba85d68?w=500&q=80"
+            alt="Ruiru Land">
+          <div class="prop-body">
+            <div class="prop-tag tag-hot">Hot Deal</div>
+            <div class="prop-title">Ruiru Commercial Plot</div>
+            <div class="prop-loc">Ruiru, Kiambu County</div>
+            <div class="prop-price">KSh 8.2M <span>/ plot</span></div>
+            <div class="prop-meta">
+              <div class="prop-meta-item"><strong>0.25 Acres</strong>Size</div>
+              <div class="prop-meta-item"><strong>Leasehold</strong>Tenure</div>
+              <div class="prop-meta-item"><strong>Ready</strong>Status</div>
+            </div>
+          </div>
+        </div>
+        <div class="prop-card" onclick="showPage('swap')">
+          <img class="prop-img" src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=500&q=80"
+            alt="Lavington">
+          <div class="prop-body">
+            <div class="prop-tag tag-swap">Swap Eligible</div>
+            <div class="prop-title">Lavington Gated Estate</div>
+            <div class="prop-loc">Lavington, Nairobi</div>
+            <div class="prop-price">KSh 45M <span>/ plot</span></div>
+            <div class="prop-meta">
+              <div class="prop-meta-item"><strong>1 Acre</strong>Size</div>
+              <div class="prop-meta-item"><strong>Freehold</strong>Tenure</div>
+              <div class="prop-meta-item"><strong>Prime</strong>Status</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <a class="btn-primary" href="#" onclick="showPage('properties')">View All Properties</a>
+      </div>
+    </div>
+
+    <!-- Featured Cars -->
+    <div class="section section-grey">
+      <div class="section-header">
+        <div class="section-tag">Automobiles</div>
+        <h2 class="section-title">Hot <span>Car Listings</span></h2>
+        <p class="section-sub">Verified vehicles — imported directly and checked by our certified inspectors.</p>
+      </div>
+      <div class="grid-4">
+        <div class="car-card" onclick="showPage('cars')">
+          <div class="car-img-wrap">
+            <img class="car-img" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&q=80" alt="BMW">
+            <div class="car-badge">VERIFIED</div>
+          </div>
+          <div class="car-body">
+            <div class="car-year">2021 · BMW</div>
+            <div class="car-name">BMW 5 Series 530i</div>
+            <div class="car-spec">2.0L Turbo · 8-Speed Auto · Petrol</div>
+            <div class="car-price">KSh 7.8M</div>
+            <div class="car-actions">
+              <a class="btn-sm btn-green" href="#" onclick="showPage('cars')">Details</a>
+              <a class="btn-sm btn-outline" href="#" onclick="showPage('swap')">Swap</a>
+            </div>
+          </div>
+        </div>
+        <div class="car-card" onclick="showPage('cars')">
+          <div class="car-img-wrap">
+            <img class="car-img" src="https://images.unsplash.com/photo-1617469767053-d3b523a0b982?w=400&q=80"
+              alt="Toyota">
+            <div class="car-badge">HOT</div>
+          </div>
+          <div class="car-body">
+            <div class="car-year">2020 · Toyota</div>
+            <div class="car-name">Toyota Land Cruiser V8</div>
+            <div class="car-spec">4.5L Diesel · Automatic · 4WD</div>
+            <div class="car-price">KSh 14.5M</div>
+            <div class="car-actions">
+              <a class="btn-sm btn-green" href="#" onclick="showPage('cars')">Details</a>
+              <a class="btn-sm btn-outline" href="#" onclick="showPage('swap')">Swap</a>
+            </div>
+          </div>
+        </div>
+        <div class="car-card" onclick="showPage('cars')">
+          <div class="car-img-wrap">
+            <img class="car-img" src="https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=400&q=80"
+              alt="Subaru">
+            <div class="car-badge">POPULAR</div>
+          </div>
+          <div class="car-body">
+            <div class="car-year">2019 · Subaru</div>
+            <div class="car-name">Subaru Forester XT</div>
+            <div class="car-spec">2.0L Turbo · CVT · AWD</div>
+            <div class="car-price">KSh 3.2M</div>
+            <div class="car-actions">
+              <a class="btn-sm btn-green" href="#" onclick="showPage('cars')">Details</a>
+              <a class="btn-sm btn-outline" href="#" onclick="showPage('swap')">Swap</a>
+            </div>
+          </div>
+        </div>
+        <div class="car-card" onclick="showPage('cars')">
+          <div class="car-img-wrap">
+            <img class="car-img" src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&q=80"
+              alt="Mercedes">
+            <div class="car-badge">SWAP ELIGIBLE</div>
+          </div>
+          <div class="car-body">
+            <div class="car-year">2022 · Mercedes-Benz</div>
+            <div class="car-name">Mercedes GLE 400d</div>
+            <div class="car-spec">3.0L Diesel · 9G-Tronic · 4MATIC</div>
+            <div class="car-price">KSh 12.9M</div>
+            <div class="car-actions">
+              <a class="btn-sm btn-green" href="#" onclick="showPage('cars')">Details</a>
+              <a class="btn-sm btn-outline" href="#" onclick="showPage('swap')">Swap</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <a class="btn-primary" href="#" onclick="showPage('cars')">Browse All Cars</a>
+      </div>
+    </div>
+
+    <!-- Swap teaser -->
+    <div class="swap-section">
+      <div class="section-header">
+        <div class="section-tag">Unique Offer</div>
+        <h2 class="section-title">The <span>Swap Deal</span></h2>
+        <p class="section-sub">Own prime land? Trade your car for property. Own a car? It might get you the plot you
+          dream of. Kenya's most innovative property-vehicle exchange.</p>
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <a class="btn-primary" href="#" onclick="showPage('swap')">Explore Swap Deals</a>
+      </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="section section-dark">
+      <div class="section-header">
+        <div class="section-tag">Client Stories</div>
+        <h2 class="section-title">What Our <span>Clients</span> Say</h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-text">Swapped my 2019 Prado for a plot in Syokimau! The team handled everything — valuation,
+            legal transfers, and registration. Incredibly smooth process.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">JM</div>
+            <div>
+              <div class="testi-name">James Mwangi</div>
+              <div class="testi-role">Entrepreneur, Nairobi</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="stars">★★★★★</div>
+          <div class="testi-text">I found my dream Land Cruiser here at a fair market price. The inspection report gave
+            me total confidence. Will definitely buy again.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">FK</div>
+            <div>
+              <div class="testi-name">Faith Kamau</div>
+              <div class="testi-role">Teacher, Kiambu</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <div class="stars">★★★★☆</div>
+          <div class="testi-text">Listed my Karen plot on a Monday, had 5 serious inquiries by Thursday. Sold within 3
+            weeks. The admin approval was quick and professional.</div>
+          <div class="testi-author">
+            <div class="testi-avatar">PO</div>
+            <div>
+              <div class="testi-name">Peter Ochieng</div>
+              <div class="testi-role">Investor, Mombasa</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-icon">K</div>
+            <div class="logo-text">
+              <div class="brand">Kariuki Together</div>
+              <div class="sub">Comfort Homes & Cars</div>
+            </div>
+          </div>
+          <p>Kenya's leading property and automobile marketplace. We connect buyers, sellers, and innovate through our
+            unique swap-deal ecosystem.</p>
+          <div class="contact-strip" style="margin-top:1.2rem;">
+            <div class="contact-item">📞 +254 712 345 678</div>
+            <div class="contact-item">✉️ info@kariukicomfort.co.ke</div>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Properties</h4>
+          <a href="#" onclick="showPage('properties')">Land for Sale</a>
+          <a href="#" onclick="showPage('properties')">Residential Plots</a>
+          <a href="#" onclick="showPage('properties')">Commercial Land</a>
+          <a href="#" onclick="showPage('swap')">Swap Eligible</a>
+        </div>
+        <div class="footer-col">
+          <h4>Cars</h4>
+          <a href="#" onclick="showPage('cars')">All Vehicles</a>
+          <a href="#" onclick="showPage('cars')">SUVs & 4x4</a>
+          <a href="#" onclick="showPage('cars')">Sedans</a>
+          <a href="#" onclick="showPage('postcars')">Post Your Car</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="#">About Us</a>
+          <a href="#">Contact</a>
+          <a href="#" onclick="showPage('admin')">Admin Portal</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Kariuki Together Comfort Homes & Cars. All rights reserved. Nairobi, Kenya.</p>
+        <p style="color:rgba(255,255,255,0.15);">Regulated by the Estate Agents Registration Board of Kenya</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===== PROPERTIES PAGE ===== -->
+  <div class="page" id="page-properties">
+    <div class="page-hero">
+      <div class="breadcrumb">Home → <span>Properties</span></div>
+      <h1>Land & Plots For Sale</h1>
+      <p>10 prime listings across Nairobi and surrounding counties — all title deed verified.</p>
+    </div>
+    <div class="section section-dark">
+      <div class="search-bar">
+        <div class="search-field">
+          <label>Location</label>
+          <select>
+            <option>All Locations</option>
+            <option>Nairobi</option>
+            <option>Kiambu</option>
+            <option>Machakos</option>
+            <option>Kajiado</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Size</label>
+          <select>
+            <option>Any Size</option>
+            <option>Below 0.25 Ac</option>
+            <option>0.25 - 0.5 Ac</option>
+            <option>0.5 - 1 Ac</option>
+            <option>1+ Acres</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Max Price (KSh)</label>
+          <select>
+            <option>Any Price</option>
+            <option>Under 5M</option>
+            <option>5M - 15M</option>
+            <option>15M - 30M</option>
+            <option>30M+</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label>Type</label>
+          <select>
+            <option>All Types</option>
+            <option>Residential</option>
+            <option>Commercial</option>
+            <option>Agricultural</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="padding:10px 24px;font-size:13px;white-space:nowrap;">Search</button>
+      </div>
+      <div class="grid-3" id="prop-grid">
+        <!-- 10 properties rendered by JS -->
+      </div>
+    </div>
+    <footer style="background:#0a0a0a;border-top:1px solid rgba(255,255,255,0.07);padding:1.5rem 5%;text-align:center;">
+      <p style="font-size:12px;color:rgba(255,255,255,0.25);">© 2024 Kariuki Together Comfort Homes & Cars · <a href="#"
+          onclick="showPage('home')" style="color:rgba(255,255,255,0.35);text-decoration:none;">Back to Home</a></p>
+    </footer>
+  </div>
+
+  <!-- ===== CARS PAGE ===== -->
+  <div class="page" id="page-cars">
+    <div class="page-hero" style="background:linear-gradient(135deg,#1a0d00,#1a1a1a);">
+      <div class="breadcrumb">Home → <span>Cars</span></div>
+      <h1>Cars & Vehicles</h1>
+      <p>Agency-owned and user-submitted vehicles — all admin-verified before listing.</p>
+    </div>
+    <div class="section section-dark">
+      <div class="search-bar">
+        <div class="search-field"><label>Make</label>
+          <select>
+            <option>All Makes</option>
+            <option>Toyota</option>
+            <option>BMW</option>
+            <option>Mercedes</option>
+            <option>Subaru</option>
+            <option>Land Rover</option>
+            <option>Audi</option>
+          </select>
+        </div>
+        <div class="search-field"><label>Year</label>
+          <select>
+            <option>Any Year</option>
+            <option>2022+</option>
+            <option>2020-2021</option>
+            <option>2018-2019</option>
+            <option>Before 2018</option>
+          </select>
+        </div>
+        <div class="search-field"><label>Max Price</label>
+          <select>
+            <option>Any Price</option>
+            <option>Under 2M</option>
+            <option>2M-5M</option>
+            <option>5M-10M</option>
+            <option>10M+</option>
+          </select>
+        </div>
+        <div class="search-field"><label>Swap Eligible</label>
+          <select>
+            <option>All</option>
+            <option>Swap Only</option>
+            <option>Sale Only</option>
+          </select>
+        </div>
+        <button class="btn-primary" style="padding:10px 24px;font-size:13px;white-space:nowrap;">Search</button>
+      </div>
+      <div style="margin-bottom:1.5rem;display:flex;gap:1rem;align-items:center;">
+        <span style="font-size:13px;color:rgba(255,255,255,0.4);">Filter:</span>
+        <button class="filter-btn active" onclick="setFilter(this, 'All')">All</button>
+        <button class="filter-btn" onclick="setFilter(this, 'SUV')">SUVs</button>
+        <button class="filter-btn" onclick="setFilter(this, 'Sedan')">Sedans</button>
+        <button class="filter-btn" onclick="setFilter(this, 'Swap Eligible')">Swap Eligible</button>
+      </div>
+      <div class="grid-4" id="cars-grid"></div>
+    </div>
+    <footer style="background:#0a0a0a;border-top:1px solid rgba(255,255,255,0.07);padding:1.5rem 5%;text-align:center;">
+      <p style="font-size:12px;color:rgba(255,255,255,0.25);">© 2024 Kariuki Together Comfort Homes & Cars · <a href="#"
+          onclick="showPage('home')" style="color:rgba(255,255,255,0.35);text-decoration:none;">Back to Home</a></p>
+    </footer>
+  </div>
+
+  <!-- ===== SWAP DEAL PAGE ===== -->
+  <div class="page" id="page-swap">
+    <div class="page-hero" style="background:linear-gradient(135deg,#0a1a0a,#1a1000);">
+      <div class="breadcrumb">Home → <span>Swap Deal</span></div>
+      <h1>The Kariuki Swap Deal</h1>
+      <p>Exchange your car for land (or land for a car) at equal market value. A first in Kenya.</p>
+    </div>
+
+    <div class="section section-dark">
+      <div class="section-header">
+        <div class="section-tag">How It Works</div>
+        <h2 class="section-title">Car ↔ <span>Land Exchange</span></h2>
+        <p class="section-sub">Our swap program is fully managed by our agency. Equal valuation. Clean title transfers.
+          Zero ambiguity.</p>
+      </div>
+      <div class="swap-grid">
+        <div class="swap-card">
+          <div class="swap-icon">🚗</div>
+          <h3>Your Car</h3>
+          <p>Bring us your vehicle. Our certified inspector evaluates it at current Kenyan market value. Any make, any
+            year considered.</p>
+          <div
+            style="margin-top:1rem;font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:var(--orange);">
+            Market-Valued</div>
+        </div>
+        <div class="swap-arrow">⇄<br><span style="font-size:11px;letter-spacing:1px;color:rgba(255,255,255,0.3);">EQUAL
+            VALUE</span></div>
+        <div class="swap-card">
+          <div class="swap-icon">🏡</div>
+          <h3>Your Land</h3>
+          <p>Choose a plot from our swap-eligible listings that matches your car's value, or bring your own land to the
+            table.</p>
+          <div
+            style="margin-top:1rem;font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:var(--green-light);">
+            Title Verified</div>
+        </div>
+      </div>
+      <div class="swap-steps">
+        <div class="swap-step">
+          <div class="step-num">1</div>
+          <h4>Apply Online</h4>
+          <p>Fill the swap application with your asset details.</p>
+        </div>
+        <div class="swap-step">
+          <div class="step-num">2</div>
+          <h4>Valuations Done</h4>
+          <p>Both car and land assessed within 48 hrs.</p>
+        </div>
+        <div class="swap-step">
+          <div class="step-num">3</div>
+          <h4>Match Made</h4>
+          <p>Agency finds the perfect counter-party asset.</p>
+        </div>
+        <div class="swap-step">
+          <div class="step-num">4</div>
+          <h4>Legal Transfer</h4>
+          <p>Our lawyers handle title deed and logbook.</p>
+        </div>
+        <div class="swap-step">
+          <div class="step-num">5</div>
+          <h4>Done!</h4>
+          <p>Ownership transferred. All parties satisfied.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section-grey">
+      <div class="section-header">
+        <div class="section-tag">Active Swap Listings</div>
+        <h2 class="section-title">Swap-Eligible <span>Properties</span></h2>
+      </div>
+      <div class="grid-3">
+        <div class="prop-card">
+          <img class="prop-img" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80"
+            alt="Ngong">
+          <div class="prop-body">
+            <div class="prop-tag tag-swap">Swap Eligible</div>
+            <div class="prop-title">Ngong Hills View Plot</div>
+            <div class="prop-loc">Ngong, Kajiado County</div>
+            <div class="prop-price">KSh 6.5M</div>
+            <div class="prop-meta">
+              <div class="prop-meta-item"><strong>0.25 Ac</strong>Size</div>
+              <div class="prop-meta-item"><strong>KSh 6-7M</strong>Car Match</div>
+            </div>
+          </div>
+        </div>
+        <div class="prop-card">
+          <img class="prop-img" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500&q=80"
+            alt="Kitengela">
+          <div class="prop-body">
+            <div class="prop-tag tag-swap">Swap Eligible</div>
+            <div class="prop-title">Kitengela Residential Plot</div>
+            <div class="prop-loc">Kitengela, Kajiado</div>
+            <div class="prop-price">KSh 4.2M</div>
+            <div class="prop-meta">
+              <div class="prop-meta-item"><strong>50x100</strong>Size</div>
+              <div class="prop-meta-item"><strong>KSh 3.5-5M</strong>Car Match</div>
+            </div>
+          </div>
+        </div>
+        <div class="prop-card">
+          <img class="prop-img" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500&q=80"
+            alt="Thika">
+          <div class="prop-body">
+            <div class="prop-tag tag-swap">Swap Eligible</div>
+            <div class="prop-title">Thika Road Commercial Plot</div>
+            <div class="prop-loc">Ruiru, Kiambu</div>
+            <div class="prop-price">KSh 12M</div>
+            <div class="prop-meta">
+              <div class="prop-meta-item"><strong>0.5 Ac</strong>Size</div>
+              <div class="prop-meta-item"><strong>KSh 10-14M</strong>Car Match</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section section-dark">
+      <div class="section-header">
+        <div class="section-tag">Apply Now</div>
+        <h2 class="section-title">Start Your <span>Swap</span></h2>
+      </div>
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-group"><label>Your Full Name</label><input type="text" placeholder="e.g. John Kariuki"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+254 7XX XXX XXX"></div>
+        </div>
+        <div class="form-group"><label>What Are You Offering?</label>
+          <select>
+            <option>I have a Car (want Land)</option>
+            <option>I have Land (want a Car)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Asset Description</label><input type="text"
+              placeholder="e.g. 2020 Toyota Prado or 0.5 Ac Karen Plot"></div>
+          <div class="form-group"><label>Estimated Value (KSh)</label><input type="text" placeholder="e.g. 8,500,000">
+          </div>
+        </div>
+        <div class="form-group"><label>Additional Notes</label><textarea
+            placeholder="Describe the condition, any special features, your timeline..."></textarea></div>
+        <button class="btn-primary" style="width:100%;margin-top:0.5rem;"
+          onclick="showNotif('Swap application submitted! Our team will contact you within 24 hours.')">Submit Swap
+          Application</button>
+      </div>
+    </div>
+    <footer style="background:#0a0a0a;border-top:1px solid rgba(255,255,255,0.07);padding:1.5rem 5%;text-align:center;">
+      <p style="font-size:12px;color:rgba(255,255,255,0.25);">© 2024 Kariuki Together · <a href="#"
+          onclick="showPage('home')" style="color:rgba(255,255,255,0.35);text-decoration:none;">Home</a></p>
+    </footer>
+  </div>
+
+  <!-- ===== POST A CAR PAGE ===== -->
+  <div class="page" id="page-postcars">
+    <div class="page-hero" style="background:linear-gradient(135deg,#1a0800,#1a1a1a);">
+      <div class="breadcrumb">Home → <span>Post Your Car</span></div>
+      <h1>List Your Car</h1>
+      <p>Submit your vehicle for review. Once admin-approved, it goes live on our platform.</p>
+    </div>
+    <div class="section section-dark">
+      <div style="max-width:750px;margin:0 auto;">
+        <div
+          style="display:flex;gap:0;margin-bottom:2.5rem;border:1px solid rgba(255,255,255,0.1);border-radius:8px;overflow:hidden;">
+          <div
+            style="flex:1;padding:1rem;background:rgba(46,125,50,0.15);border-right:1px solid rgba(255,255,255,0.1);text-align:center;">
+            <div style="font-size:1.4rem;margin-bottom:4px;">📝</div>
+            <div style="font-size:12px;font-weight:700;color:var(--green-light);">1. Submit Form</div>
+          </div>
+          <div style="flex:1;padding:1rem;text-align:center;">
+            <div style="font-size:1.4rem;margin-bottom:4px;">⏳</div>
+            <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.4);">2. Admin Review</div>
+          </div>
+          <div style="flex:1;padding:1rem;text-align:center;">
+            <div style="font-size:1.4rem;margin-bottom:4px;">✅</div>
+            <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.4);">3. Approved</div>
+          </div>
+          <div style="flex:1;padding:1rem;text-align:center;">
+            <div style="font-size:1.4rem;margin-bottom:4px;">🌐</div>
+            <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.4);">4. Live on Site</div>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3
+            style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:white;margin-bottom:1.5rem;">
+            Vehicle Details</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+            <div class="form-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+254 7XX XXX XXX">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Car Make</label><select>
+                <option>Toyota</option>
+                <option>BMW</option>
+                <option>Mercedes-Benz</option>
+                <option>Subaru</option>
+                <option>Land Rover</option>
+                <option>Audi</option>
+                <option>Honda</option>
+                <option>Nissan</option>
+                <option>Mitsubishi</option>
+              </select></div>
+            <div class="form-group"><label>Car Model</label><input type="text" placeholder="e.g. Prado TX, Forester XT">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Year of Manufacture</label><input type="number" placeholder="e.g. 2020">
+            </div>
+            <div class="form-group"><label>Mileage (km)</label><input type="text" placeholder="e.g. 45,000"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Engine Size</label><select>
+                <option>1.0L - 1.5L</option>
+                <option>1.6L - 2.0L</option>
+                <option>2.1L - 2.5L</option>
+                <option>2.6L - 3.0L</option>
+                <option>3.0L+</option>
+              </select></div>
+            <div class="form-group"><label>Transmission</label><select>
+                <option>Automatic</option>
+                <option>Manual</option>
+                <option>CVT</option>
+              </select></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Fuel Type</label><select>
+                <option>Petrol</option>
+                <option>Diesel</option>
+                <option>Hybrid</option>
+                <option>Electric</option>
+              </select></div>
+            <div class="form-group"><label>Asking Price (KSh)</label><input type="text" placeholder="e.g. 3,500,000">
+            </div>
+          </div>
+          <div class="form-group"><label>Open to Swap?</label>
+            <select>
+              <option>No - Sale Only</option>
+              <option>Yes - Swap Eligible</option>
+              <option>Yes - Either</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Vehicle Description & Condition</label>
+            <textarea
+              placeholder="Describe the car's condition, service history, accident history, extras..."></textarea>
+          </div>
+          <div class="form-group"><label>Upload Photos (up to 6)</label>
+            <input type="file" accept="image/*" multiple style="padding:8px;">
+          </div>
+          <div
+            style="background:rgba(230,81,0,0.08);border:1px solid rgba(230,81,0,0.2);border-radius:6px;padding:1rem;margin-bottom:1.5rem;font-size:13px;color:rgba(255,255,255,0.5);">
+            ⚠️ Your car listing will be reviewed by our admin team within 24–48 hours. Once approved, it will appear on
+            the Cars page. You will be notified via SMS/WhatsApp.
+          </div>
+          <button class="btn-primary" style="width:100%;"
+            onclick="showNotif('Car listing submitted! Admin will review within 24-48 hours. Watch your phone for SMS confirmation.')">Submit
+            Car for Review</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN PAGE ===== -->
+  <div class="page" id="page-admin">
+    <div class="admin-layout">
+      <div class="admin-sidebar">
+        <div style="padding:0 12px;margin-bottom:2rem;">
+          <div style="font-size:13px;font-weight:700;color:white;">Admin Portal</div>
+          <div style="font-size:11px;color:var(--green-light);margin-top:3px;">Kariuki Together</div>
+        </div>
+        <h3>Main</h3>
+        <div class="sidebar-link active">📊 Dashboard</div>
+        <div class="sidebar-link">🏡 Properties</div>
+        <div class="sidebar-link">🚗 Car Listings</div>
+        <div class="sidebar-link">⇄ Swap Requests</div>
+        <h3 style="margin-top:1.5rem;">Manage</h3>
+        <div class="sidebar-link">👥 Users</div>
+        <div class="sidebar-link">📋 Pending Approvals</div>
+        <div class="sidebar-link">💰 Transactions</div>
+        <h3 style="margin-top:1.5rem;">System</h3>
+        <div class="sidebar-link">⚙️ Settings</div>
+        <div class="sidebar-link">📈 Reports</div>
+      </div>
+      <div class="admin-main">
+        <div class="admin-header">
+          <div>
+            <h2>Admin Dashboard</h2>
+            <p style="font-size:13px;color:rgba(255,255,255,0.35);margin-top:4px;" id="admin-date">Loading...</p>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <div
+              style="width:36px;height:36px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;">
+              JK</div>
+            <div style="font-size:13px;color:rgba(255,255,255,0.6);">John Kariuki, Admin</div>
+          </div>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Active Listings</div>
+            <div class="kpi-num" style="color:var(--green-light);">340</div>
+            <div class="kpi-change up">↑ 12 this week</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending Car Approvals</div>
+            <div class="kpi-num" style="color:var(--orange);">7</div>
+            <div class="kpi-change" style="color:rgba(255,255,255,0.35);">Awaiting review</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Swap Requests</div>
+            <div class="kpi-num" style="color:var(--gold);">14</div>
+            <div class="kpi-change up">↑ 3 today</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Revenue This Month</div>
+            <div class="kpi-num">KSh 2.4M</div>
+            <div class="kpi-change up">↑ 18% vs last month</div>
+          </div>
+        </div>
+
+        <!-- Workflow Diagram -->
+        <div class="admin-table-wrap" style="padding:1.5rem;margin-bottom:2rem;">
+          <h3 style="color:white;font-size:15px;font-weight:700;margin-bottom:0.5rem;">How the Platform Works</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,0.35);margin-bottom:1.5rem;">Simulated flow from user
+            submission → admin review → live listing</p>
+          <div class="flow-diagram">
+            <div class="flow-node warn">
+              <div class="fn-icon">👤</div>
+              <div class="fn-label">User Submits Car</div>
+              <div class="fn-sub">Fills post form</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node warn">
+              <div class="fn-icon">📥</div>
+              <div class="fn-label">Admin Inbox</div>
+              <div class="fn-sub">Pending queue</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node accent">
+              <div class="fn-icon">🔍</div>
+              <div class="fn-label">Admin Reviews</div>
+              <div class="fn-sub">Checks details</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node accent">
+              <div class="fn-icon">✅</div>
+              <div class="fn-label">Approved</div>
+              <div class="fn-sub">Goes live</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node">
+              <div class="fn-icon">🌐</div>
+              <div class="fn-label">Cars Page</div>
+              <div class="fn-sub">Public visible</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node accent">
+              <div class="fn-icon">📞</div>
+              <div class="fn-label">Buyer Inquires</div>
+              <div class="fn-sub">Via WhatsApp</div>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-node accent">
+              <div class="fn-icon">💰</div>
+              <div class="fn-label">Deal Closed</div>
+              <div class="fn-sub">Commission earned</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending Car Submissions -->
+        <div class="admin-table-wrap">
+          <div class="admin-table-head">
+            <h3>Pending Car Submissions (7)</h3>
+            <button class="btn-primary" style="padding:8px 18px;font-size:12px;"
+              onclick="showNotif('All pending items refreshed from database.')">Refresh</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Owner</th>
+                <th>Vehicle</th>
+                <th>Price (KSh)</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:white;">Grace Wanjiku</strong><br><span
+                    style="font-size:11px;color:rgba(255,255,255,0.3);">+254 722 111 222</span></td>
+                <td>2019 Toyota Prado TX — 58,000 km</td>
+                <td>KSh 9,200,000</td>
+                <td>Today, 09:14</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td style="display:flex;gap:6px;">
+                  <button class="action-btn approve"
+                    onclick="approveRow(this,'status-approved','Approved')">Approve</button>
+                  <button class="action-btn reject"
+                    onclick="approveRow(this,'status-rejected','Rejected')">Reject</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong style="color:white;">Kevin Otieno</strong><br><span
+                    style="font-size:11px;color:rgba(255,255,255,0.3);">+254 700 334 455</span></td>
+                <td>2018 Subaru Legacy B4 — 72,000 km</td>
+                <td>KSh 2,800,000</td>
+                <td>Today, 07:55</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td style="display:flex;gap:6px;">
+                  <button class="action-btn approve"
+                    onclick="approveRow(this,'status-approved','Approved')">Approve</button>
+                  <button class="action-btn reject"
+                    onclick="approveRow(this,'status-rejected','Rejected')">Reject</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong style="color:white;">Amina Hassan</strong><br><span
+                    style="font-size:11px;color:rgba(255,255,255,0.3);">+254 733 667 788</span></td>
+                <td>2021 Mercedes C200 — 31,000 km</td>
+                <td>KSh 6,500,000</td>
+                <td>Yesterday, 16:40</td>
+                <td><span class="status-badge status-approved">Approved</span></td>
+                <td><span style="font-size:12px;color:rgba(255,255,255,0.3);">Live on site</span></td>
+              </tr>
+              <tr>
+                <td><strong style="color:white;">Brian Kimani</strong><br><span
+                    style="font-size:11px;color:rgba(255,255,255,0.3);">+254 711 223 344</span></td>
+                <td>2017 Nissan X-Trail — 95,000 km</td>
+                <td>KSh 2,100,000</td>
+                <td>Yesterday, 11:22</td>
+                <td><span class="status-badge status-rejected">Rejected</span></td>
+                <td><span style="font-size:12px;color:rgba(255,255,255,0.3);">Incomplete docs</span></td>
+              </tr>
+              <tr>
+                <td><strong style="color:white;">Lucy Njeri</strong><br><span
+                    style="font-size:11px;color:rgba(255,255,255,0.3);">+254 745 998 877</span></td>
+                <td>2022 Land Rover Defender 90 — 18,000 km</td>
+                <td>KSh 18,000,000</td>
+                <td>Nov 13, 14:10</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td style="display:flex;gap:6px;">
+                  <button class="action-btn approve"
+                    onclick="approveRow(this,'status-approved','Approved')">Approve</button>
+                  <button class="action-btn reject"
+                    onclick="approveRow(this,'status-rejected','Rejected')">Reject</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Swap Requests -->
+        <div class="admin-table-wrap">
+          <div class="admin-table-head">
+            <h3>Active Swap Requests (14)</h3>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Requester</th>
+                <th>Offering</th>
+                <th>Wants</th>
+                <th>Value Match</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:white;">James Mwangi</strong></td>
+                <td>2020 Toyota Prado (KSh 10M)</td>
+                <td>1 Ac Plot, Ngong</td>
+                <td style="color:var(--green-light);">✓ Match</td>
+                <td><span class="status-badge status-swap">In Progress</span></td>
+                <td><button class="action-btn" onclick="showNotif('Opening swap deal details for James Mwangi...')">View
+                    Deal</button></td>
+              </tr>
+              <tr>
+                <td><strong style="color:white;">Caroline Achieng</strong></td>
+                <td>0.5 Ac Ruiru Plot (KSh 8.5M)</td>
+                <td>BMW 5 Series 2021</td>
+                <td style="color:var(--orange);">~ Partial</td>
+                <td><span class="status-badge status-pending">Pending</span></td>
+                <td><button class="action-btn"
+                    onclick="showNotif('Opening swap deal details for Caroline Achieng...')">View Deal</button></td>
+              </tr>
+              <tr>
+                <td><strong style="color:white;">Daniel Muthike</strong></td>
+                <td>2022 Mercedes GLE (KSh 13M)</td>
+                <td>Karen Plot 1 Ac</td>
+                <td style="color:var(--green-light);">✓ Match</td>
+                <td><span class="status-badge status-approved">Completed</span></td>
+                <td><button class="action-btn"
+                    onclick="showNotif('Viewing completed swap record for Daniel Muthike...')">View Record</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Admin Post New Property -->
+        <div class="admin-table-wrap" style="padding:1.5rem;margin-bottom:2rem;">
+          <h3 style="color:white;font-size:15px;font-weight:700;margin-bottom:0.5rem;">📋 Post New Property Listing</h3>
+          <p style="font-size:12px;color:rgba(255,255,255,0.35);margin-bottom:1.5rem;">Admin-only: add a verified land
+            listing directly to the platform.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+            <div class="form-group"><label>Property Title</label><input type="text"
+                placeholder="e.g. Karen Residential Plot"></div>
+            <div class="form-group"><label>Location</label><input type="text" placeholder="e.g. Karen, Nairobi"></div>
+            <div class="form-group"><label>Size</label><input type="text" placeholder="e.g. 0.5 Acres"></div>
+            <div class="form-group"><label>Price (KSh)</label><input type="text" placeholder="e.g. 28,500,000"></div>
+            <div class="form-group"><label>Tenure</label><select>
+                <option>Freehold</option>
+                <option>Leasehold</option>
+              </select></div>
+            <div class="form-group"><label>Listing Type</label><select>
+                <option>For Sale</option>
+                <option>Hot Deal</option>
+                <option>Swap Eligible</option>
+              </select></div>
+          </div>
+          <div class="form-group"><label>Nearby Amenities</label><input type="text"
+              placeholder="e.g. Shopping mall, Hospital, Schools"></div>
+          <div class="form-group"><label>Description</label><textarea
+              placeholder="Describe the property, access roads, utilities, title deed status..."></textarea></div>
+          <button class="btn-primary" style="padding:10px 28px;font-size:13px;"
+            onclick="showNotif('Property listing published to website successfully!')">Publish Property</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const properties = [
+      { img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=500&q=80", tag: "For Sale", tagClass: "tag-sale", title: "Karen Residential Plot", loc: "Karen, Nairobi", price: "KSh 28.5M", size: "0.5 Acres", tenure: "Freehold", status: "Ready", amenities: "NHIF, Schools, Mall" },
+      { img: "https://images.unsplash.com/photo-1523217582562-09d05ba85d68?w=500&q=80", tag: "Hot Deal", tagClass: "tag-hot", title: "Ruiru Commercial Plot", loc: "Ruiru, Kiambu", price: "KSh 8.2M", size: "0.25 Acres", tenure: "Leasehold", status: "Ready", amenities: "Thika Superhighway, Market" },
+      { img: "https://images.unsplash.com/photo-1613977257363-707ba9348227?w=500&q=80", tag: "Swap Eligible", tagClass: "tag-swap", title: "Lavington Gated Estate Plot", loc: "Lavington, Nairobi", price: "KSh 45M", size: "1 Acre", tenure: "Freehold", status: "Prime", amenities: "Junction Mall, Schools, Hospital" },
+      { img: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80", tag: "For Sale", tagClass: "tag-sale", title: "Ngong Hills View Plot", loc: "Ngong, Kajiado", price: "KSh 6.5M", size: "0.25 Acres", tenure: "Freehold", status: "Ready", amenities: "Ngong Market, Dispensary" },
+      { img: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=500&q=80", tag: "Hot Deal", tagClass: "tag-hot", title: "Kitengela Residential Plot", loc: "Kitengela, Kajiado", price: "KSh 4.2M", size: "50×100 ft", tenure: "Freehold", status: "Ready", amenities: "SGR Station, Malls, Schools" },
+      { img: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=500&q=80", tag: "For Sale", tagClass: "tag-sale", title: "Thika Road Industrial Plot", loc: "Ruiru, Kiambu", price: "KSh 12M", size: "0.5 Acres", tenure: "Leasehold", status: "Survey Done", amenities: "Industrial Area, Main Road Access" },
+      { img: "https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=500&q=80", tag: "Swap Eligible", tagClass: "tag-swap", title: "Runda Luxury Plot", loc: "Runda, Nairobi", price: "KSh 75M", size: "2 Acres", tenure: "Freehold", status: "Prime", amenities: "UN Complex, Westgate, Hospital" },
+      { img: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=500&q=80", tag: "For Sale", tagClass: "tag-sale", title: "Syokimau Airport View", loc: "Syokimau, Machakos", price: "KSh 5.8M", size: "50×100 ft", tenure: "Freehold", status: "Ready", amenities: "JKIA, SGR, Malls" },
+      { img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500&q=80", tag: "Hot Deal", tagClass: "tag-hot", title: "Kilimani Apartment Plot", loc: "Kilimani, Nairobi", price: "KSh 55M", size: "0.75 Acres", tenure: "Freehold", status: "Approved Plans", amenities: "Yaya Centre, Hospitals, Schools" },
+      { img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=500&q=80", tag: "For Sale", tagClass: "tag-sale", title: "Ongata Rongai Plot", loc: "Ongata Rongai, Kajiado", price: "KSh 3.1M", size: "40×80 ft", tenure: "Freehold", status: "Ready", amenities: "Nakumatt, Schools, Dispensary" },
+    ];
+
+    // Car gradient colours for CSS-based image fallbacks
+    const carGradients = [
+      'linear-gradient(135deg,#1a1a2e,#16213e)', // BMW - has real image
+      'linear-gradient(135deg,#1a3a1a,#0d2b0d)',
+      'linear-gradient(135deg,#1a1a3a,#0e0e2e)',
+      'linear-gradient(135deg,#1a0a0a,#2e0a0a)',
+      'linear-gradient(135deg,#0a1a2a,#0a2a3a)',
+      'linear-gradient(135deg,#1a1200,#2e2200)',
+      'linear-gradient(135deg,#0d1a0a,#1a2e0a)',
+      'linear-gradient(135deg,#1a0d1a,#2e102e)',
+      'linear-gradient(135deg,#1a0a0d,#2e1015)',
+      'linear-gradient(135deg,#0a0a1a,#12122e)',
+    ];
+    const carEmojis = ['🚘', '🛻', '🚙', '🏎️', '🚗', '🛻', '🚐', '🚗', '🏎️', '⚡'];
+
+    const cars = [
+      { img: "car_bmw.png", year: "2021", make: "BMW", model: "BMW 5 Series 530i", spec: "2.0L Turbo · 8-Spd Auto · Petrol", price: "KSh 7.8M", badge: "VERIFIED", swap: true, type: "Sedan" },
+      { img: null, year: "2020", make: "Toyota", model: "Toyota Land Cruiser V8", spec: "4.5L Diesel · Auto · 4WD", price: "KSh 14.5M", badge: "HOT", swap: true, type: "SUV" },
+      { img: null, year: "2019", make: "Subaru", model: "Subaru Forester XT", spec: "2.0L Turbo · CVT · AWD", price: "KSh 3.2M", badge: "POPULAR", swap: false, type: "SUV" },
+      { img: null, year: "2022", make: "Mercedes", model: "Mercedes GLE 400d", spec: "3.0L Diesel · 9G-Tronic · 4MATIC", price: "KSh 12.9M", badge: "SWAP ELIGIBLE", swap: true, type: "SUV" },
+      { img: null, year: "2018", make: "Audi", model: "Audi Q7 Quattro", spec: "3.0L TFSI · 8-Spd Tiptronic", price: "KSh 9.1M", badge: "CERTIFIED", swap: true, type: "SUV" },
+      { img: null, year: "2019", make: "Toyota", model: "Toyota Prado TX", spec: "2.7L Petrol · Auto · 4WD", price: "KSh 6.8M", badge: "VERIFIED", swap: false, type: "SUV" },
+      { img: null, year: "2021", make: "Land Rover", model: "Land Rover Defender 110", spec: "2.0L Turbo · 8-Spd Auto · AWD", price: "KSh 18.5M", badge: "PREMIUM", swap: true, type: "SUV" },
+      { img: null, year: "2020", make: "Honda", model: "Honda Vezel RS Hybrid", spec: "1.5L Hybrid · CVT · AWD", price: "KSh 2.9M", badge: "FUEL SAVER", swap: false, type: "Sedan" },
+      { img: null, year: "2017", make: "Porsche", model: "Porsche Cayenne S", spec: "3.6L V6 Turbo · Tiptronic", price: "KSh 11.2M", badge: "SWAP ELIGIBLE", swap: true, type: "SUV" },
+      { img: null, year: "2022", make: "Tesla", model: "Tesla Model 3 LR AWD", spec: "Electric · Auto · Long Range", price: "KSh 8.4M", badge: "ELECTRIC", swap: false, type: "Sedan" },
+    ];
+
+    function renderProperties() {
+      const grid = document.getElementById('prop-grid');
+      if (!grid) return;
+      grid.innerHTML = properties.map(p => `
+    <div class="prop-card">
+      <img class="prop-img" src="${p.img}" alt="${p.title}">
+      <div class="prop-body">
+        <div class="prop-tag ${p.tagClass}">${p.tag}</div>
+        <div class="prop-title">${p.title}</div>
+        <div class="prop-loc">${p.loc}</div>
+        <div class="prop-price">${p.price} <span>/ plot</span></div>
+        <div class="prop-meta">
+          <div class="prop-meta-item"><strong>${p.size}</strong>Size</div>
+          <div class="prop-meta-item"><strong>${p.tenure}</strong>Tenure</div>
+          <div class="prop-meta-item"><strong>${p.status}</strong>Status</div>
+        </div>
+        <div style="margin-top:0.8rem;font-size:11px;color:rgba(255,255,255,0.35);">Nearby: ${p.amenities}</div>
+        <button class="btn-sm btn-green" style="margin-top:0.8rem;display:block;width:100%;" onclick="showNotif('Enquiry submitted! Our agent will call you within 2 hours.')">Enquire Now</button>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    let activeFilter = 'All';
+    function renderCars(filter) {
+      if (filter) activeFilter = filter;
+      const grid = document.getElementById('cars-grid');
+      if (!grid) return;
+      const filtered = activeFilter === 'All' ? cars
+        : activeFilter === 'Swap Eligible' ? cars.filter(c => c.swap)
+          : cars.filter(c => c.type === activeFilter || c.make === activeFilter);
+      grid.innerHTML = filtered.map((c, i) => {
+        const imgHtml = c.img
+          ? `<img class="car-img" src="${c.img}" alt="${c.model}" style="width:100%;height:190px;object-fit:cover;display:block;">`
+          : `<div class="car-img-placeholder" style="background:${carGradients[i % carGradients.length]};">${carEmojis[i % carEmojis.length]}<span style="font-size:12px;color:rgba(255,255,255,0.5);">${c.make}</span></div>`;
+        return `
+        <div class="car-card">
+          <div class="car-img-wrap">
+            ${imgHtml}
+            <div class="car-badge">${c.badge}</div>
+          </div>
+          <div class="car-body">
+            <div class="car-year">${c.year} · ${c.make}</div>
+            <div class="car-name">${c.model}</div>
+            <div class="car-spec">${c.spec}</div>
+            <div class="car-price">${c.price}</div>
+            <div class="car-actions">
+              <a class="btn-sm btn-green" href="#" onclick="showNotif('Connecting you to our agent for ${c.model}...')">Enquire</a>
+              ${c.swap ? '<a class="btn-sm btn-outline" href="#" onclick="showPage(\'swap\')" style="text-align:center;">Swap</a>' : ''}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function setFilter(btn, filter) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCars(filter);
+    }
+
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+      const page = document.getElementById('page-' + id);
+      if (page) page.classList.add('active');
+      const navLink = document.getElementById('nav-' + id);
+      if (navLink) navLink.classList.add('active');
+      // close mobile menu
+      document.getElementById('nav-links').classList.remove('open');
+      window.scrollTo(0, 0);
+      if (id === 'properties') renderProperties();
+      if (id === 'cars') renderCars();
+    }
+    function toggleNav() {
+      document.getElementById('nav-links').classList.toggle('open');
+    }
+    // Set dynamic admin date
+    (function () {
+      const el = document.getElementById('admin-date');
+      if (!el) return;
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const now = new Date();
+      el.textContent = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} · Nairobi, Kenya`;
+    })();
+
+    function showNotif(msg) {
+      const n = document.getElementById('notif');
+      n.textContent = msg;
+      n.classList.add('show');
+      setTimeout(() => n.classList.remove('show'), 3500);
+    }
+
+    function approveRow(btn, statusClass, label) {
+      const row = btn.closest('tr');
+      const statusCell = row.querySelector('.status-badge');
+      statusCell.className = 'status-badge ' + statusClass;
+      statusCell.textContent = label;
+      const actionCell = btn.closest('td');
+      actionCell.innerHTML = `<span style="font-size:12px;color:rgba(255,255,255,0.3);">${label === 'Approved' ? 'Live on site' : 'Notified'}</span>`;
+      showNotif(label === 'Approved' ? 'Car listing approved and published live!' : 'Car listing rejected. Owner notified via SMS.');
+    }
+  </script>
+</body>
+
+</html>
